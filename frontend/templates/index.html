@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Scraper</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <img src="../static/practices.jpg" class="logo-img" alt="X Scraper Logo">
+                <h1 class="logo">X Scraper</h1>
+            </div>
+            <button class="dark-mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+        </header>
+
+        <div class="date-time" id="date-time"></div>
+
+        <p class="description">Discover and analyze X content with ease. Add keywords or hashtags to scrape posts and profiles.</p>
+
+        <div class="filter-sections">
+            <!-- Unified Search Terms Section -->
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleFilterSection(this)" aria-expanded="true" aria-controls="search-terms-content">
+                    <h2 class="filter-title"><i class="fas fa-search icon-spacing"></i>Search Terms</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="filter-content" id="search-terms-content">
+                    <div class="filter-cards" id="search-term-cards"></div>
+                    <div class="add-container">
+                        <input type="text" id="keyword-input" class="add-input" placeholder="Enter keyword or hashtag (e.g., crypto or #Web3)" aria-label="Enter keyword or hashtag">
+                        <div class="button-group">
+                            <button class="add-button" onclick="addKeyword()"><i class="fas fa-plus"></i> Add Keyword</button>
+                            <button class="add-button" onclick="addHashtag()"><i class="fas fa-plus"></i> Add Hashtag</button>
+                            <button class="scrape-button" onclick="clearAllKeywords()"><i class="fas fa-trash"></i> Clear Keywords</button>
+                            <button class="scrape-button" onclick="clearAllHashtags()"><i class="fas fa-trash"></i> Clear Hashtags</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrape Settings Section (Unchanged) -->
+            <div class="filter-section">
+                <div class="filter-header" onclick="toggleFilterSection(this)" aria-expanded="true" aria-controls="scrape-settings-content">
+                    <h2 class="filter-title"><i class="fas fa-cog icon-spacing"></i>Scrape Settings</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="filter-content" id="scrape-settings-content">
+                    <div class="settings-grid">
+                        <input type="number" id="max-profiles-to-scrape" class="limit-input" placeholder="Max profiles (default: 200)" min="1" aria-label="Maximum profiles to scrape">
+                        <input type="number" id="min-follower-count" class="limit-input" placeholder="Min followers (default: 15)" min="0" aria-label="Minimum follower count">
+                        <input type="number" id="max-follower-count" class="limit-input" placeholder="Max followers (default: none)" min="0" aria-label="Maximum follower count">
+                        <input type="number" id="last-post-days" class="limit-input" placeholder="Last post days (default: 90)" min="1" aria-label="Last post days">
+                    </div>
+                    <div class="button-group">
+                        <button class="add-button" onclick="setScrapeSettings()"><i class="fas fa-save"></i> Save Settings</button>
+                        <button class="scrape-button" onclick="resetScrapeSettings()"><i class="fas fa-undo"></i> Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="primary-action-button" onclick="runFullScrape()"><i class="fas fa-rocket"></i> Run Full Scrape</button>
+            <button class="download-button" id="download-button" onclick="downloadResults()" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Results
+            </button>
+        </div>
+
+        <div class="results-section" id="results-section" style="display: none;">
+            <div class="results-header">
+                <h2 class="results-title"><i class="fas fa-chart-line icon-spacing"></i>Scraped Results</h2>
+                <div class="results-count" id="results-count">0 posts, 0 profiles</div>
+            </div>
+            <div id="results-container"></div>
+            <div class="profiles-results" id="profiles-results"></div>
+        </div>
+    </div>
+</body>
+</html>
